@@ -9,6 +9,13 @@ function blackhole(element) {
     const maxorbit = 150; // distance from center
     const centery = ch / 2;
     const centerx = cw / 2;
+    let pointerX = -10000, pointerY = -10000;
+    container.addEventListener('pointermove', (event) => {
+        const bounds = container.getBoundingClientRect();
+        pointerX = event.clientX - bounds.left;
+        pointerY = event.clientY - bounds.top;
+    });
+    container.addEventListener('pointerleave', () => { pointerX = -10000; pointerY = -10000; });
 
 
 
@@ -86,14 +93,14 @@ function blackhole(element) {
             rands.push(Math.random() * (maxorbit / 2) + 1);
             rands.push(Math.random() * (maxorbit / 2) + maxorbit);
 
-            this.orbital = (rands.reduce((p, c) => p + c, 0) / rands.length);
+            this.orbital = 40 + Math.sqrt(Math.random()) * (Math.hypot(cw, ch) / 2 - 40);
 
             this.x = centerx; // All of these stars are at the center x position at all times
             this.y = centery + this.orbital; // Set Y position starting at the center y + the position in the orbit
 
             this.yOrigin = centery + this.orbital; // this is used to track the particles origin
 
-            this.speed = (Math.floor(Math.random() * 2.5) + 1.5) * Math.PI / 180; // The rate at which this star will orbit
+            this.speed = (Math.floor(Math.random() * 2.5) + 1.5) * Math.PI / 180 * 0.5; // The rate at which this star will orbit
             this.rotation = 0; // current Rotation
             this.startRotation = (Math.floor(Math.random() * 360) + 1) * Math.PI / 180; // Starting rotation
 
@@ -104,7 +111,7 @@ function blackhole(element) {
                 this.collapseBonus = 0; // set it to 0, this way no stars will go inside the blackhole
             }
 
-            this.color = 'rgba(255,255,255,' + (1 - ((this.orbital) / 255)) + ')'; // Color the star white, but make it more transparent the further out it is generated
+            this.color = 'rgba(255,255,255,' + Math.max(0.18, 0.8 - this.orbital / Math.hypot(cw, ch)) + ')'; // Color the star white, but make it more transparent the further out it is generated
 
             this.hoverPos = centery + (maxorbit / 2) + this.collapseBonus; // Where the star will go on hover of the blackhole
             this.expansePos = centery + (this.id % 100) * -10 + (Math.floor(Math.random() * 20) + 1); // Where the star will go when expansion takes place
@@ -155,6 +162,13 @@ function blackhole(element) {
             }
 
             context.save();
+            const screenPos = rotate(centerx, centery, this.x, this.y, -this.rotation);
+            const dx = screenPos[0] - pointerX, dy = screenPos[1] - pointerY;
+            const distance = Math.hypot(dx, dy);
+            if (distance > 0 && distance < 140) {
+                const strength = (1 - distance / 140) * 30;
+                context.translate(dx / distance * strength, dy / distance * strength);
+            }
             context.fillStyle = this.color;
             context.strokeStyle = this.color;
             context.beginPath();
