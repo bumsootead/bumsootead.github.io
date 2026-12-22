@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Projects | BumSoo Jeong</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; background: #f4f4f4; color: #151515; font-family: Arial, sans-serif; }
+a { color: inherit; }
+a:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
+.sidebar { position: fixed; inset: 0 auto 0 0; width: 240px; padding: 38px 30px; background: #111; color: #eee; display: flex; flex-direction: column; }
+.brand { font: 28px/1.05 Georgia, serif; text-decoration: none; letter-spacing: -.03em; }
+.note, .eyebrow { font-size: 10px; letter-spacing: .15em; text-transform: uppercase; }
+.note { color: #aaa; margin: 15px 0 54px; } nav, .side-bottom { display: grid; gap: 18px; }
+nav a, .side-bottom a { font-size: 12px; color: #bbb; text-decoration: none; }
+nav a:hover, .side-bottom a:hover { color: #fff; } .side-bottom { margin-top: auto; }
+main { margin-left: 240px; padding: 48px; max-width: 1200px; }
+.eyebrow { color: #666; margin: 0 0 14px; }
+h1 { font: 400 clamp(40px, 5vw, 68px)/.98 Georgia, serif; letter-spacing: -.04em; max-width: 800px; margin: 0 0 36px; }
+.detail { display: none; scroll-margin-top: 48px; } .detail:target { display: block; } body:has(.detail:target) .fallback { display: none; }
+.rule { height: 1px; background: #111; margin: 0 0 30px; } .copy { max-width: 700px; font-size: 18px; line-height: 1.6; }
+.back { display: inline-block; margin-top: 36px; font-size: 12px; text-decoration: none; border-bottom: 1px solid; padding-bottom: 5px; }
+@media (max-width: 700px) { .sidebar { position: static; width: auto; padding: 24px; } .note { margin: 8px 0 22px; } nav { display: flex; flex-wrap: wrap; } .side-bottom { margin-top: 24px; } main { margin: 0; padding: 32px 24px; } }
+</style>
+</head>
+<body>
+<aside class="sidebar">
+<a class="brand" href="about.html">BumSoo<br>Jeong</a>
+<p class="note">Data science / Economics</p>
+<nav aria-label="Projects">
+<a href="#seoul">01 &nbsp; Seoul Subway</a>
+<a href="#lvmh">02 &nbsp; LVMH</a>
+<a href="#stocks">03 &nbsp; Stocks</a>
+</nav>
+<div class="side-bottom">
+<a href="https://github.com/bumsootead">GitHub ↗</a>
+<a href="https://www.linkedin.com/in/bumsoos">LinkedIn ↗</a>
+<a href="about.html">← Back to selected work</a>
+</div>
+</aside>
+<main>
+<div class="fallback"><p class="eyebrow">BumSoo Jeong / Portfolio</p><h1>Projects</h1><p>Select a project from the menu.</p></div>
+<section class="detail" id="seoul">
+<p class="eyebrow">01 / Data analytics</p>
+<h1>Seoul Subway &amp; Mobility Analytics</h1>
+<div class="rule"></div>
+<p class="copy">This project standardizes 2024 and 2025 Seoul Metro data into a common station-hour model. It explores commute and leisure patterns, classifies station mobility roles, and presents Python visualizations alongside an interactive Tableau dashboard.</p>
+<a class="back" href="about.html">← Selected work</a>
+</section>
+<section class="detail" id="lvmh">
+<p class="eyebrow">02 / Market analysis</p>
+<h1>LVMH vs. Market</h1>
+<div class="rule"></div>
+<p class="copy">This analysis compares LVMH price data from 2000–2026 against a market benchmark, the CAC 40 by default. It examines the valuation premium and risk-return thesis across named market-stress events.</p>
+<a class="back" href="about.html">← Selected work</a>
+</section>
+<section class="detail" id="stocks">
+<p class="eyebrow">03 / Python</p>
+<h1>Stocks</h1>
+<div class="rule"></div>
+<p class="copy">An S&amp;P 500 indicator project.</p>
+<a class="back" href="about.html">← Selected work</a>
+</section>
+</main>
+</body>
+</html>
