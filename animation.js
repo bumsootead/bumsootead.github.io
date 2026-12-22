@@ -186,17 +186,7 @@ function blackhole(element) {
         returning = false;
         this.classList.add('open');
 
-        // Let the expansion play for a bit, then fade the page to black
-        // and navigate to the next page.
-        setTimeout(() => {
-            document.body.classList.remove('fade-in');
-            document.body.classList.add('fade-out');
-
-            // Navigate near the end of the fade to avoid a blank gap.
-            setTimeout(() => {
-                window.location.href = 'about.html'; // <-- change to your next page's filename
-            }, 900);
-        }, 2500); // how long the expansion animates before fading out
+    setTimeout(() => { const circle = document.createElement('button'); circle.type = 'button'; circle.setAttribute('aria-label', 'Open the site'); circle.style.cssText = 'position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:72px;height:72px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:#191919;box-shadow:0 0 14px rgba(255,255,255,.2);cursor:pointer;z-index:3;opacity:0;transition:opacity .8s,box-shadow .3s'; container.appendChild(circle); requestAnimationFrame(() => { circle.style.opacity = '1'; }); circle.addEventListener('mouseenter', () => { circle.style.boxShadow = '0 0 24px rgba(255,255,255,.55)'; }); circle.addEventListener('mouseleave', () => { circle.style.boxShadow = '0 0 14px rgba(255,255,255,.2)'; }); circle.addEventListener('click', () => { document.body.classList.remove('fade-in'); document.body.classList.add('fade-out'); setTimeout(() => { window.location.href = 'about.html'; }, 900); }); }, 2200);
     });
 
     centerHover.addEventListener('mouseover', function() {
