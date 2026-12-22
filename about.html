@@ -24,7 +24,7 @@ main { margin-left: 240px; padding: 48px 0 48px 48px; overflow: hidden; }
 h1 { font: 400 clamp(40px,5vw,68px)/.98 Georgia, serif; letter-spacing: -.04em; margin: 0; }
 .intro p:last-child { max-width: 220px; margin: 0; font-size: 12px; line-height: 1.6; color: #666; }
 .gallery { display: flex; gap: 24px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; padding: 0 48px 24px 0; }
-.project { flex: 0 0 min(560px,calc(100vw - 320px)); scroll-snap-align: start; min-width: 0; }
+.project { flex: 0 0 min(560px,calc(100vw - 320px)); scroll-snap-align: start; min-width: 0;  position: relative;}
 .visual { height: 300px; position: relative; overflow: hidden; background: #dedede; }
 .visual svg { display: block; width: 100%; height: 100%; }
 .visual-label { position: absolute; left: 20px; bottom: 18px; }
@@ -33,6 +33,7 @@ h1 { font: 400 clamp(40px,5vw,68px)/.98 Georgia, serif; letter-spacing: -.04em; 
 h2 { font: 400 29px/1.12 Georgia, serif; letter-spacing: -.03em; margin: 0 0 12px; }
 .project p { color: #555; font-size: 13px; line-height: 1.6; max-width: 490px; margin: 0 0 18px; }
 .project-link { display: inline-block; font-size: 12px; text-decoration: none; border-bottom: 1px solid; padding-bottom: 5px; }
+  .project-link { border: 0; padding: 0; } .project-link::after { content: ""; position: absolute; inset: 0; } .project-link:focus-visible::after { outline: 2px solid #111; outline-offset: 4px; }
 .hint { margin: 12px 48px 0 0; color: #777; font-size: 11px; letter-spacing: .05em; }
 @media (max-width: 700px) { .sidebar { position: static; width: auto; padding: 24px; } .side-note { margin: 8px 0 22px; } nav { display: flex; flex-wrap: wrap; gap: 14px 22px; } .side-bottom { margin-top: 24px; display: flex; gap: 22px; } main { margin: 0; padding: 34px 0 36px 24px; } .intro { display: block; padding-right: 24px; } .intro p:last-child { margin-top: 18px; } .gallery { padding-right: 24px; gap: 16px; } .project { flex-basis: 84vw; } .visual { height: 240px; } .hint { margin-right: 24px; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
@@ -47,7 +48,7 @@ h2 { font: 400 29px/1.12 Georgia, serif; letter-spacing: -.03em; margin: 0 0 12p
     <a href="#lvmh">02 &nbsp; LVMH</a>
     <a href="#stocks">03 &nbsp; Stocks</a>
   </nav>
-  <div class="side-bottom"><a href="https://github.com/bumsootead">GitHub &#8599;</a><a href="index.html">&#8592; Back to entry</a></div>
+  <div class="side-bottom"><a href="https://github.com/bumsootead">GitHub &#8599;</a><a href="https://www.linkedin.com/in/bumsoos">LinkedIn &#8599;</a><a href="index.html">&#8592; Back to entry</a></div>
 </aside>
 <main>
   <header class="intro"><div><p class="eyebrow">BumSoo Jeong / Portfolio</p><h1>Selected<br>work.</h1></div><p>Projects exploring data, mobility and markets.</p></header>
@@ -60,7 +61,7 @@ h2 { font: 400 29px/1.12 Georgia, serif; letter-spacing: -.03em; margin: 0 0 12p
       <div class="meta"><span>Data analytics</span><span>01 / 03</span></div>
       <h2>Seoul Subway &amp; Mobility Analytics</h2>
       <p>Exploring travel patterns across Seoul with 2024 and 2025 Metro data, Python visualizations and an interactive Tableau dashboard.</p>
-      <a class="project-link" href="https://github.com/bumsootead/Seoul_Subway_Analytics">View repository &#8599;</a>
+      <a class="project-link" href="projects.html#seoul" aria-label="View Seoul Subway and Mobility Analytics"></a>
     </article>
     <article class="project" id="lvmh">
       <div class="visual dark" aria-hidden="true">
@@ -70,7 +71,7 @@ h2 { font: 400 29px/1.12 Georgia, serif; letter-spacing: -.03em; margin: 0 0 12p
       <div class="meta"><span>Market analysis</span><span>02 / 03</span></div>
       <h2>LVMH vs. Market</h2>
       <p>A look at LVMH price data from 2000 to 2026 against the CAC 40, with comparisons across market-stress events.</p>
-      <a class="project-link" href="https://github.com/bumsootead/LVMH">View repository &#8599;</a>
+      <a class="project-link" href="projects.html#lvmh" aria-label="View LVMH vs. Market"></a>
     </article>
     <article class="project" id="stocks">
       <div class="visual" aria-hidden="true">
@@ -80,7 +81,7 @@ h2 { font: 400 29px/1.12 Georgia, serif; letter-spacing: -.03em; margin: 0 0 12p
       <div class="meta"><span>Python</span><span>03 / 03</span></div>
       <h2>Stocks</h2>
       <p>An S&amp;P 500 indicator project.</p>
-      <a class="project-link" href="https://github.com/bumsootead/Stocks">View repository &#8599;</a>
+      <a class="project-link" href="projects.html#stocks" aria-label="View Stocks"></a>
     </article>
   </section>
   <p class="hint">Illustrations are conceptual. Scroll sideways to explore the projects &#8594;</p>
