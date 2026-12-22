@@ -1,3 +1,4 @@
+fetch('about.html').catch(() => {});
 function blackhole(element) {
     const container = document.querySelector(element);
     const h = container.offsetHeight;
@@ -191,11 +192,10 @@ function blackhole(element) {
             document.body.classList.remove('fade-in');
             document.body.classList.add('fade-out');
 
-            // Wait for the fade-out transition (matches the CSS transition
-            // duration) before actually changing pages.
+            // Navigate near the end of the fade to avoid a blank gap.
             setTimeout(() => {
                 window.location.href = 'about.html'; // <-- change to your next page's filename
-            }, 1200);
+            }, 900);
         }, 2500); // how long the expansion animates before fading out
     });
 
