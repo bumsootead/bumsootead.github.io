@@ -179,16 +179,16 @@ function blackhole(element) {
 
     // Event listeners
     const centerHover = document.querySelector('.centerHover');
-
-    centerHover.addEventListener('click', function() {
-        collapse = false;
-        expanse = true;
-        returning = false;
-        this.classList.add('open');
-
-    setTimeout(() => { const circle = document.createElement('button'); circle.type = 'button'; circle.setAttribute('aria-label', 'Open the site'); circle.style.cssText = 'position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:72px;height:72px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:#191919;box-shadow:0 0 14px rgba(255,255,255,.2);cursor:pointer;z-index:3;opacity:0;transition:opacity .8s,box-shadow .3s'; container.appendChild(circle); requestAnimationFrame(() => { circle.style.opacity = '1'; }); circle.addEventListener('mouseenter', () => { circle.style.boxShadow = '0 0 24px rgba(255,255,255,.55)'; }); circle.addEventListener('mouseleave', () => { circle.style.boxShadow = '0 0 14px rgba(255,255,255,.2)'; }); circle.addEventListener('click', () => { document.body.classList.remove('fade-in'); document.body.classList.add('fade-out'); setTimeout(() => { window.location.href = 'about.html'; }, 900); }); }, 2200);
-    });
-
+    centerHover.innerHTML = '<div class="entryCircle"></div>';
+    centerHover.setAttribute('role', 'button');
+    centerHover.setAttribute('aria-label', 'Open portfolio');
+    centerHover.tabIndex = 0;
+    const entryStyle = document.createElement('style');
+    entryStyle.textContent = '.centerHover { width: 64px; height: 64px; margin: -32px 0 0 -32px; display: flex; align-items: center; justify-content: center; } .centerHover.open { opacity: 1; } .entryCircle { width: 42px; height: 42px; box-sizing: border-box; border: 1px solid rgba(255,255,255,.4); border-radius: 50%; background: #111; box-shadow: 0 0 16px rgba(255,255,255,.1); animation: entryFloat 3s ease-in-out infinite; transition: border-color .3s, box-shadow .3s; } .centerHover:hover .entryCircle, .centerHover:focus-visible .entryCircle { border-color: #ddd; box-shadow: 0 0 20px rgba(255,255,255,.25); } @keyframes entryFloat { 0%,100% { transform: translateY(-2px); } 50% { transform: translateY(2px); } } @media (prefers-reduced-motion: reduce) { .entryCircle { animation: none; } }';
+    document.head.appendChild(entryStyle);
+    centerHover.addEventListener('keydown', function(event) { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); this.click(); } });
+    centerHover.addEventListener('click', function() { if (expanse) return; collapse = false; expanse = true; returning = false; this.classList.add('open'); setTimeout(() => { document.body.classList.add('fade-out'); setTimeout(() => { window.location.href = 'about.html'; }, 900); }, 2500); });
+    
     centerHover.addEventListener('mouseover', function() {
         if (expanse === false) {
             collapse = true;
