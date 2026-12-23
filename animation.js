@@ -162,12 +162,14 @@ function blackhole(element) {
             }
 
             context.save();
-            const screenPos = rotate(centerx, centery, this.x, this.y, -this.rotation);
-            const dx = screenPos[0] - pointerX, dy = screenPos[1] - pointerY;
-            const distance = Math.hypot(dx, dy);
-            if (distance > 0 && distance < 140) {
-                const strength = (1 - distance / 140) * 30;
-                context.translate(dx / distance * strength, dy / distance * strength);
+            if (!expanse) {
+                const screenPos = rotate(centerx, centery, this.x, this.y, -this.rotation);
+                const dx = screenPos[0] - pointerX, dy = screenPos[1] - pointerY;
+                const distance = Math.hypot(dx, dy);
+                if (distance > 0 && distance < 140) {
+                    const strength = (1 - distance / 140) * 30;
+                    context.translate(dx / distance * strength, dy / distance * strength);
+                }
             }
             context.fillStyle = this.color;
             context.strokeStyle = this.color;
